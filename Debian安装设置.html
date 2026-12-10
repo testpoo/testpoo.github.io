@@ -1,0 +1,681 @@
+<!doctype html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>测试铺</title>
+    <link rel="stylesheet" type="text/css" href="https://testpoo.github.io/themes/css/markdown.css">
+    <link rel="stylesheet" type="text/css" href="https://testpoo.github.io/themes/css/style.css">
+    <link rel="shortcut icon" type="image/ico" href="https://testpoo.github.io/themes/img/favicon.ico">
+  </head>
+
+  
+
+  <body>
+    <div class="sider">
+      <div class="categories">
+        <div class="title">
+          <a href="https://testpoo.github.io">
+            <img src="https://testpoo.github.io/themes/img/title.jpg">
+            <div class="linkbutton testpoo">测试铺</div>
+          </a>
+        </div>
+        <div class="scrollheight">
+          <ul>
+            
+            <li><a href="https://testpoo.github.io/关于我.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;关于我</a></li>
+            
+            <li><a href="https://testpoo.github.io/网址集.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;网址集</a></li>
+            
+            <li><a href="https://testpoo.github.io/小技巧.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;小技巧</a></li>
+            
+            <li><a href="https://testpoo.github.io/Arch通过archinstall安装过程.html" style="color: #0e73e9;"><label style="color: #0e73e9;"></label>&nbsp;&nbsp;系统安装</a></li>
+            
+            <li><a href="https://testpoo.github.io/停止精神内耗.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;摘录</a></li>
+            
+            <li><a href="https://testpoo.github.io/virsh命令简述.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;测试</a></li>
+            
+            <li><a href="https://testpoo.github.io/使用tar包安装mysql.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;技术</a></li>
+            
+            <li><a href="https://testpoo.github.io/CSS代码小抄.html" ><label style="color: #38b6fd"></label>&nbsp;&nbsp;代码小抄</a></li>
+            
+          </ul>
+        </div>
+        <div class="github"><a href="https://github.com/testpoo" target="_blank" title="GitHub:https://github.com/testpoo"></a><a href="#" title="微信号：puyaweis"></a><a href="#" title="邮箱：pu_yawei@qq.com"></a><a href="https://testpoo.github.io/rss.xml" target="_blank"></a></div>
+      </div>
+      <div class="articles">
+        <div class="category"> 系统安装</div>
+        <div class="scrollheight">
+          <ul>
+            
+            <a href="https://testpoo.github.io/Arch通过archinstall安装过程.html#current"><li ><span><label style="color: #38b6fd"></label>&nbsp;Arch通过archinstall安装过程</span><span>2026-12-10&nbsp;&nbsp;共39708个字</span><span class="tag">xfce</span><span class="tag">kde</span><span class="tag">sway</span><span class="tag">labwc</span></li></a>
+            
+            <a href="https://testpoo.github.io/Debian安装设置.html#current"><li style="background: aliceblue;border: 0px;" id="current"><span><label style="color: #38b6fd"></label>&nbsp;Debian安装设置</span><span>2026-10-21&nbsp;&nbsp;共50131个字</span><span class="tag">gnome</span><span class="tag">xfce</span><span class="tag">kde</span><span class="tag">sway</span><span class="tag">labwc</span><span class="tag">wayfire</span></li></a>
+            
+            <a href="https://testpoo.github.io/Labwc菜单的几种生成方法.html#current"><li ><span><label style="color: #38b6fd"></label>&nbsp;Labwc菜单的几种生成方法</span><span>2026-02-08&nbsp;&nbsp;共56537个字</span><span class="tag">labwc</span><span class="tag">menu</span></li></a>
+            
+            <a href="https://testpoo.github.io/Arch手动安装过程.html#current"><li ><span><label style="color: #38b6fd"></label>&nbsp;Arch手动安装过程</span><span>2025-10-22&nbsp;&nbsp;共5797个字</span><span class="tag">deep</span><span class="tag">xfce</span></li></a>
+            
+          </ul>
+        </div>
+        <div class="item-num">总共4项</div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="header"><span>Debian安装设置</span><span>减少幻想，减少欲望，多读书，多实践<br />最后更新于2026-12-10 13:29:05</span></div>
+      <input class="pswitch ponoff" type="checkbox" id="catalog">
+      <div class="posts">
+        <div class="toc">
+<ul>
+<li><a href="#1">1. 下载链接</a></li>
+<li><a href="#2-u">2. 制作自启动U盘</a></li>
+<li><a href="#3-sudo">3. 将当前用户加入sudo</a></li>
+<li><a href="#4-debain5">4. 去掉debain开机启动项停留的5秒和电池的问题</a></li>
+<li><a href="#5">5. 修改源</a></li>
+<li><a href="#6-gnome">6. Gnome桌面设置</a><ul>
+<li><a href="#61">6.1 安装软件</a></li>
+<li><a href="#62">6.2. 删除不需要软件</a></li>
+<li><a href="#63">6.3. 删除多余的扩展</a></li>
+</ul>
+</li>
+<li><a href="#7-xfce">7. xfce桌面设置</a><ul>
+<li><a href="#71">7.1. 删除软件</a></li>
+<li><a href="#72">7.2. 安装软件</a></li>
+<li><a href="#73">7.3. 设置</a></li>
+<li><a href="#74">7.4. 添加触摸板关启脚本</a></li>
+<li><a href="#75-lightdm">7.5. lightdm设置</a></li>
+<li><a href="#76-gtk">7.6. 启动gtk编辑器</a></li>
+<li><a href="#77">7.7. 添加右键</a></li>
+<li><a href="#78">7.8. 启动花屏</a></li>
+<li><a href="#79-gtkcss">7.9. 添加gtk.css</a></li>
+</ul>
+</li>
+<li><a href="#8-kde">8. kde桌面设置</a><ul>
+<li><a href="#81">8.1. 安装软件</a></li>
+<li><a href="#82">8.2. 删除不需要软件</a></li>
+<li><a href="#83">8.3. 安装图标主题</a></li>
+<li><a href="#84">8.4. 安装窗口装饰</a></li>
+<li><a href="#85-sddm">8.5. 安装SDDM主题</a></li>
+<li><a href="#86">8.6. 修改设置</a></li>
+<li><a href="#87">8.7. 其他</a></li>
+</ul>
+</li>
+<li><a href="#9-sway">9. Sway窗口管理器设置</a><ul>
+<li><a href="#91-sway">9.1. 安装Sway及相关软件</a></li>
+<li><a href="#92-sway">9.2. 启动Sway</a></li>
+</ul>
+</li>
+<li><a href="#10-labwc">10. labwc窗口管理器设置</a><ul>
+<li><a href="#101-labwc">10.1. 安装labwc及相关软件</a></li>
+<li><a href="#102-labwc">10.2. 启动labwc</a></li>
+<li><a href="#103">10.3. 其他</a></li>
+</ul>
+</li>
+<li><a href="#11-wayfire">11. wayfire窗口管理器设置</a><ul>
+<li><a href="#111-wayfire">11.1. 安装wayfire及相关软件</a></li>
+<li><a href="#112-wayfire">11.2. 启动wayfire</a></li>
+<li><a href="#113-wayfire">11.3. wayfire</a></li>
+<li><a href="#114-foot">11.4. 设置终端(foot)字体大小</a></li>
+</ul>
+</li>
+<li><a href="#12-rime">12. rime输入法设置</a></li>
+<li><a href="#13-iwd">13. iwd无法联网</a></li>
+<li><a href="#13-zram">13. 配置zram</a></li>
+</ul>
+</div>
+<h3 id="1">1. 下载链接</h3>
+<ul>
+<li>
+<p><a href="https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/">稳定版：https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/</a></p>
+</li>
+<li>
+<p><a href="https://cdimage.debian.org/cdimage/weekly-builds/amd64/iso-cd/">测试版：https://cdimage.debian.org/cdimage/weekly-builds/amd64/iso-cd/</a></p>
+</li>
+</ul>
+<h3 id="2-u">2. 制作自启动U盘</h3>
+<p><code>dd if=xxx.iso of=/dev/disk</code></p>
+<h3 id="3-sudo">3. 将当前用户加入sudo</h3>
+<div class="codehilite"><pre><span></span><code># 方法一
+su root
+nano /etc/sudoers添加 username ALL=(ALL:ALL) ALL
+
+# 方法二
+useradd -a -G sudo username
+reboot
+</code></pre></div>
+
+<h3 id="4-debain5">4. 去掉debain开机启动项停留的5秒和电池的问题</h3>
+<div class="codehilite"><pre><span></span><code><span class="gh">#</span> 使用grub时使用，**使用systemd-boot请忽略**
+
+nano /etc/default/grub
+修改GRUB_TIMEOUT=5改为GRUB_TIMEOUT=0
+修改GRUB_CMDLINE_LINUX_DEFAULT=&quot;quiet&quot; 加acpi=force
+sudo update-grub，该命令将刚才的修改更新至 /boot/grub/grub.cfg 文件中
+</code></pre></div>
+
+<h3 id="5">5. 修改源</h3>
+<p><a href="https://mirrors.tuna.tsinghua.edu.cn/help/debian/">https://mirrors.tuna.tsinghua.edu.cn/help/debian/</a></p>
+<ul>
+<li>传统格式（/etc/apt/sources.list）</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="c"># 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释</span>
+<span class="k">deb</span><span class="w"> </span><span class="s">https://mirrors.tuna.tsinghua.edu.cn/debian/</span><span class="w"> </span><span class="kp">testing</span><span class="w"> </span><span class="kp">main</span><span class="w"> </span><span class="kp">contrib</span><span class="w"> </span><span class="kp">non-free</span><span class="w"> </span><span class="kp">non-free-firmware</span>
+<span class="c"># deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing main contrib non-free non-free-firmware</span>
+<span class="k">deb</span><span class="w"> </span><span class="s">https://mirrors.tuna.tsinghua.edu.cn/debian/</span><span class="w"> </span><span class="kp">testing-updates</span><span class="w"> </span><span class="kp">main</span><span class="w"> </span><span class="kp">contrib</span><span class="w"> </span><span class="kp">non-free</span><span class="w"> </span><span class="kp">non-free-firmware</span>
+<span class="c"># deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-updates main contrib non-free non-free-firmware</span>
+<span class="k">deb</span><span class="w"> </span><span class="s">https://mirrors.tuna.tsinghua.edu.cn/debian/</span><span class="w"> </span><span class="kp">testing-backports</span><span class="w"> </span><span class="kp">main</span><span class="w"> </span><span class="kp">contrib</span><span class="w"> </span><span class="kp">non-free</span><span class="w"> </span><span class="kp">non-free-firmware</span>
+<span class="c"># deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-backports main contrib non-free non-free-firmware</span>
+<span class="k">deb</span><span class="w"> </span><span class="s">https://mirrors.tuna.tsinghua.edu.cn/debian-security</span><span class="w"> </span><span class="kp">testing-security</span><span class="w"> </span><span class="kp">main</span><span class="w"> </span><span class="kp">contrib</span><span class="w"> </span><span class="kp">non-free</span><span class="w"> </span><span class="kp">non-free-firmware</span>
+<span class="c"># deb-src https://mirrors.tuna.tsinghua.edu.cn/debian-security testing-security main contrib non-free non-free-firmware</span>
+</code></pre></div>
+
+<ul>
+<li>DEB822 格式（/etc/apt/sources.list.d/debian.sources）</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>Types: deb
+URIs: https://mirrors.tuna.tsinghua.edu.cn/debian
+Suites: testing testing-updates testing-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+# 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
+# Types: deb-src
+# URIs: https://mirrors.tuna.tsinghua.edu.cn/debian
+# Suites: testing testing-updates testing-backports
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+# 以下安全更新软件源包含了官方源与镜像站配置，如有需要可自行修改注释切换
+Types: deb
+URIs: https://mirrors.tuna.tsinghua.edu.cn/debian-security
+Suites: testing-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+# Types: deb-src
+# URIs: https://mirrors.tuna.tsinghua.edu.cn/debian-security
+# Suites: testing-security
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+</code></pre></div>
+
+<h3 id="6-gnome">6. Gnome桌面设置</h3>
+<h4 id="61">6.1 安装软件</h4>
+<p><code>sudo apt install intel-microcode fonts-noto-cjk git ibus-rime rime-data-wubi</code></p>
+<h4 id="62">6.2. 删除不需要软件</h4>
+<p><code>apt autoremove --purge evolution libreoffice* gnome-calendar cheese gnome-chess gnome-clocks gnome-contacts evolution five-or-more four-in-a-row hitori gnome-klotski lightsoff gnome-mahjongg gnome-maps gnome-mines gnome-music gnome-nibbles quadrapassel gnome-robots gnome-sudoku swell-foop tali gnome-taquin gnome-tetravex gnome-todo totem gnome-2048 gnome-weather goldendict rhythmbox shotwell simple-scan synaptic termit transmission-gtk yelp zhcon aisleriot iagno gnome-sound-recorder fcitx5*</code></p>
+<h4 id="63">6.3. 删除多余的扩展</h4>
+<ul>
+<li>删除/usr/share/gnome-shell/extensions下除user-theme以外的所有扩展</li>
+</ul>
+<h3 id="7-xfce">7. xfce桌面设置</h3>
+<h4 id="71">7.1. 删除软件</h4>
+<p><code>sudo apt autoremove libreoffice* exfalso parole quodlibet synaptic xfburn xterm xfce4-whiskermenu-plugin xfce4-weather-plugin xfce4-wavelan-plugin xfce4-verve-plugin xfce4-timer-plugin xfce4-smartbookmark-plugin xfce4-cpufreq-plugin xfce4-cpugraph-plugin xfce4-diskperf-plugin xfce4-battery-plugin xfce4-sensors-plugin xfce4-systemload-plugin xfce4-xkb-plugin xfce4-netload-plugin xfce4-mailwatch-plugin xfce4-clipman-plugin xfce4-fsguard-plugin atril xfce4-genmon-plugin xsane tango-icon-theme vim-tiny ukui-polkit --purge</code></p>
+<h4 id="72">7.2. 安装软件</h4>
+<p><code>sudo apt install git fcitx5 fcitx5-rime rime-data-wubi gvfs-backends blueman fonts-noto-cjk webext-ublock-origin-firefox ristretto xfce4-screenshooter xfce4-taskmanager pkexec pipewire-audio firefox-esr-l10n-zh-cn elementary-xfce-icon-theme zram-tools</code></p>
+<h4 id="73">7.3. 设置</h4>
+<ul>
+<li>
+<p>快捷键设置:设置--&gt;键盘--&gt;应用程度快捷键</p>
+</li>
+<li>
+<p>窗口样式设置：设置--&gt;窗口管理器--&gt;样式+按钮布局</p>
+</li>
+<li>
+<p>窗口管理器微调：设置--&gt;窗口管理器微调--&gt;辅助功能  最大化窗口时隐藏标题</p>
+</li>
+<li>
+<p>窗口管理器微调：设置--&gt;窗口管理器微调--&gt;合成器  在dock窗口下显示阴影</p>
+</li>
+<li>
+<p>主题/字体设置：外观--&gt;样式+字体</p>
+</li>
+<li>
+<p>设置时钟格式：%A %F %H:%M 第%V周 | %F%n%H:%M | %H:%M%n%Y/%m/%d</p>
+</li>
+<li>
+<p>窗体居中：设置--&gt;窗口管理器微调--&gt;放置--&gt;触发智能放置的窗口大小  拉到最大</p>
+</li>
+<li>
+<p>右上角不显示图标：打开/usr/share/themes/Yaru/xfwm4/themerc  修改show_app_icon=true</p>
+</li>
+</ul>
+<h4 id="74">7.4. 添加触摸板关启脚本</h4>
+<p>本机快捷键Fn+F8==Super+Ctrl_L</p>
+<p>直接在键盘中设置该命令，直接打开关闭触摸板工具</p>
+<div class="codehilite"><pre><span></span><code>xfce4-mouse-settings --device=&quot;SYNA3602:00 093A:0255 Touchpad&quot;
+xfce4-mouse-settings -d &quot;SYNA3602:00 093A:0255 Touchpad&quot;
+</code></pre></div>
+
+<h4 id="75-lightdm">7.5. lightdm设置</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">lightdm</span><span class="o">/</span><span class="n">lightdm</span><span class="o">-</span><span class="n">gtk</span><span class="o">-</span><span class="n">greeter</span><span class="p">.</span><span class="n">conf</span>
+<span class="o">[</span><span class="n">greeter</span><span class="o">]</span>
+<span class="n">#theme</span><span class="o">-</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Yaru</span>
+<span class="n">icon</span><span class="o">-</span><span class="n">theme</span><span class="o">-</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">elementary</span><span class="o">-</span><span class="n">xfce</span>
+<span class="n">font</span><span class="o">-</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Noto</span><span class="w"> </span><span class="n">Sans</span><span class="w"> </span><span class="n">Mono</span><span class="w"> </span><span class="mi">10</span>
+<span class="k">default</span><span class="o">-</span><span class="k">user</span><span class="o">-</span><span class="nc">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">#debian</span><span class="o">-</span><span class="n">logo</span>
+<span class="n">clock</span><span class="o">-</span><span class="nf">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">%</span><span class="n">A</span><span class="w"> </span><span class="o">%</span><span class="n">F</span><span class="w"> </span><span class="o">%</span><span class="nl">H</span><span class="p">:</span><span class="o">%</span><span class="n">M</span><span class="w"> </span><span class="n">第</span><span class="o">%</span><span class="n">V周</span>
+<span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">share</span><span class="o">/</span><span class="n">backgrounds</span><span class="o">/</span><span class="n">background</span><span class="p">.</span><span class="n">png</span>
+<span class="n">xft</span><span class="o">-</span><span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span>
+<span class="n">indicators</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="k">host</span><span class="p">;</span><span class="o">~</span><span class="n">spacer</span><span class="p">;</span><span class="o">~</span><span class="n">clock</span><span class="p">;</span><span class="o">~</span><span class="n">spacer</span><span class="p">;</span><span class="o">~</span><span class="n">a11y</span><span class="p">;</span><span class="o">~</span><span class="k">session</span><span class="p">;</span><span class="o">~</span><span class="nf">power</span>
+<span class="n">#hide</span><span class="o">-</span><span class="k">user</span><span class="o">-</span><span class="nc">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span>
+
+<span class="n">sudo</span><span class="w"> </span><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">lightdm</span><span class="o">/</span><span class="n">lightdm</span><span class="p">.</span><span class="n">conf</span>
+<span class="n">greeter</span><span class="o">-</span><span class="n">hide</span><span class="o">-</span><span class="n">users</span><span class="o">=</span><span class="k">false</span><span class="w"> </span><span class="n">前的#去掉</span>
+</code></pre></div>
+
+<h4 id="76-gtk">7.6. 启动gtk编辑器</h4>
+<div class="codehilite"><pre><span></span><code>xfce4-panel -q &amp;&amp; GTK_DEBUG=interactive xfce4-panel
+重启xfce-panel:xfce4-panel -r
+</code></pre></div>
+
+<h4 id="77">7.7. 添加右键</h4>
+<div class="codehilite"><pre><span></span><code><span class="nv">ln</span><span class="w"> </span><span class="o">-</span><span class="nv">s</span><span class="w"> </span><span class="o">%</span><span class="nv">f</span><span class="w"> </span><span class="s1">&#39;Link to %n&#39;</span>
+<span class="nv">Create</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">Link</span>
+创建链接
+<span class="nv">Create</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">symbolic</span><span class="w"> </span><span class="nv">link</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">each</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="nv">item</span>
+给每个选择的项目创建一个链接
+
+<span class="nv">pkexec</span><span class="w"> </span><span class="nv">thunar</span><span class="w"> </span><span class="o">%</span><span class="nv">F</span>
+<span class="nv">Open</span><span class="w"> </span><span class="nv">as</span><span class="w"> </span><span class="nv">Root</span>
+管理员打开
+<span class="nv">Open</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">folder</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">administration</span>
+管理员打开文件夹
+
+<span class="nv">catfish</span><span class="w"> </span><span class="o">%</span><span class="nv">f</span>
+<span class="nv">Search</span>
+搜索
+<span class="nv">Search</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">Files</span>
+搜索文件
+</code></pre></div>
+
+<h4 id="78">7.8. 启动花屏</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">xfwm4</span><span class="o">--&gt;</span><span class="n">vblank_mode</span><span class="o">=</span><span class="n">off</span>
+</code></pre></div>
+
+<h4 id="79-gtkcss">7.9. 添加gtk.css</h4>
+<ul>
+<li>路径<code>nano ~/config/gtk3.0/gtk.css</code></li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="p">#</span><span class="nn">pulseaudio-button</span><span class="w"> </span><span class="nt">image</span><span class="o">,</span><span class="p">#</span><span class="nn">xfce4-power-manager-plugin</span><span class="w"> </span><span class="nt">image</span><span class="o">,</span><span class="p">#</span><span class="nn">xfce4-notification-plugin</span><span class="w"> </span><span class="nt">image</span><span class="p">{</span>
+<span class="w">            </span><span class="nv">-gtk-icon-transform</span><span class="p">:</span><span class="w"> </span><span class="nb">scale</span><span class="p">(</span><span class="mf">0.4</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">#</span><span class="nn">clock-button</span><span class="w"> </span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;}</span>
+
+<span class="p">#</span><span class="nn">indicator-button</span><span class="o">*</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">-gtk-icon-transform</span><span class="p">:</span><span class="w"> </span><span class="nb">scale</span><span class="p">(</span><span class="mf">1.2</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+
+<span class="p">#</span><span class="nn">whiskermenu-window</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffbba4</span><span class="p">;</span>
+<span class="w">   </span><span class="k">background-image</span><span class="p">:</span><span class="w"> </span><span class="nb">linear-gradient</span><span class="p">(</span><span class="mh">#e66465</span><span class="p">,</span><span class="w"> </span><span class="mh">#9198e5</span><span class="p">);</span>
+<span class="w">   </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="nt">calendar</span><span class="p">.</span><span class="nc">highlight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e95420</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="nt">calendar</span><span class="w"> </span><span class="p">{</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="kc">bold</span><span class="p">;</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;}</span>
+</code></pre></div>
+
+<h3 id="8-kde">8. kde桌面设置</h3>
+<h4 id="81">8.1. 安装软件</h4>
+<p><code>sudo apt install fonts-noto-cjk git fcitx5-rime rime-data-wubi plasma-calendar-addons</code></p>
+<h4 id="82">8.2. 删除不需要软件</h4>
+<p><code>apt autoremove --purge kmail kaddressbook korganizer okular akregator konqueror kwalletmanager k3b juk dragonplayer gimp imagemagick* kontrast kmenuedit qt5-style-kvantum kdeconnect* kmouth kmousetool kmag xterm</code></p>
+<h4 id="83">8.3. 安装图标主题</h4>
+<ul>
+<li>
+<p>通过<code>https://github.com/yeyushengfan258/Win11-icon-theme</code>下载</p>
+</li>
+<li>
+<p>进入<code>Win11-icon-theme</code>目录，执行<code>./install.sh -a</code>命令</p>
+</li>
+</ul>
+<h4 id="84">8.4. 安装窗口装饰</h4>
+<ul>
+<li>
+<p>通过<code>https://github.com/vinceliuice/Colloid-kde/</code>下载</p>
+</li>
+<li>
+<p>安装窗口装饰元素<code>Colloid-light-round</code>到<code>~/.local/share/aurorae/themes/</code>下</p>
+</li>
+</ul>
+<h4 id="85-sddm">8.5. 安装SDDM主题</h4>
+<ul>
+<li>
+<p>通过<code>https://github.com/MarianArlt/kde-plasma-chili</code>下载</p>
+</li>
+<li>
+<p>进入<code>kde-plasma-chili</code>目录，执行<code>cp -r kde-plasma-chili /usr/share/sddm/themes</code>命令</p>
+</li>
+</ul>
+<h4 id="86">8.6. 修改设置</h4>
+<ul>
+<li>
+<p>桌面背景修改：设置--&gt;更改壁纸--&gt;壁纸类型：每日一图--&gt;提供：必应</p>
+</li>
+<li>
+<p>双击打开文件：设置--&gt;点击文件或文件夹时--&gt;选中他们</p>
+</li>
+<li>
+<p>去掉程序特效：设置--&gt;外观--&gt;光标--&gt;配置程序启动动效，沟选“无动效”，沟去“启动动效”。</p>
+</li>
+<li>
+<p>去掉欢迎屏幕：设置--&gt;外观--&gt;欢迎屏幕选无。</p>
+</li>
+<li>
+<p>锁屏背景修改：设置--&gt;工作区行为--&gt;锁屏--&gt;配置--&gt;壁纸类型：每日一图--&gt;提供：必应</p>
+</li>
+<li>
+<p>修改登录画面：设置--&gt;开机与关机--&gt;登录屏幕(SDDM)--&gt;选择安装的新画面</p>
+</li>
+<li>
+<p>修改用户头像：设置--&gt;用户--&gt;修改用户头像</p>
+</li>
+<li>
+<p>触摸板设置：设置--&gt;输入设备--&gt;触摸板--&gt;手指轻触</p>
+</li>
+<li>
+<p>绽放设置：设置--&gt;显示器配置--&gt;全局缩放率：125% </p>
+</li>
+</ul>
+<h4 id="87">8.7. 其他</h4>
+<p>使用的桌面环境为KDE，使用Wayland会话，发行版为Debian，自带的Fcitx5后，每次Fcitx5启动时都会在右下角看到如下提示：检测到设置了 GTK_IM_MODULE 和 QT_IM_MODULE 而且 Wayland 输入法前端正在正常工作。推荐不设置 GTK_IM_MODULE 和 QT_IM_MODULE 从而使用 Wayland 输入法前端。更多信息请参见 https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#KDE_Plasma</p>
+<p>可供参考的文档：https://github.com/fcitx/fcitx/issues/422</p>
+<p>解决办法：sudo apt purge im-config</p>
+<h3 id="9-sway">9. Sway窗口管理器设置</h3>
+<h4 id="91-sway">9.1. 安装Sway及相关软件</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">fcitx5</span><span class="w"> </span><span class="n">fcitx5</span><span class="o">-</span><span class="n">rime</span><span class="w"> </span><span class="n">rime</span><span class="o">-</span><span class="n">data</span><span class="o">-</span><span class="n">wubi</span><span class="w"> </span><span class="n">thunar</span><span class="w"> </span><span class="n">xarchiver</span><span class="w"> </span><span class="n">pipewire</span><span class="o">-</span><span class="n">audio</span><span class="w"> </span><span class="n">blueman</span><span class="w"> </span><span class="n">thunar</span><span class="o">-</span><span class="n">archive</span><span class="o">-</span><span class="n">plugin</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="o">-</span><span class="n">cjk</span><span class="w"> </span><span class="n">sway</span><span class="w"> </span><span class="n">swaybg</span><span class="w"> </span><span class="n">swayidle</span><span class="w"> </span><span class="n">swaylock</span><span class="w"> </span><span class="n">foot</span><span class="w"> </span><span class="n">wofi</span><span class="w"> </span><span class="n">xwayland</span><span class="w"> </span><span class="n">grim</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="n">brightnessctl</span><span class="w"> </span><span class="n">wl</span><span class="o">-</span><span class="n">clipboard</span><span class="w"> </span><span class="n">slurp</span><span class="w"> </span><span class="n">upower</span><span class="w"> </span><span class="n">webext</span><span class="o">-</span><span class="n">ublock</span><span class="o">-</span><span class="n">origin</span><span class="o">-</span><span class="n">firefox</span><span class="w"> </span><span class="n">firefox</span><span class="o">-</span><span class="n">esr</span><span class="w"> </span><span class="n">firefox</span><span class="o">-</span><span class="n">esr</span><span class="o">-</span><span class="n">l10n</span><span class="o">-</span><span class="n">zh</span><span class="o">-</span><span class="n">cn</span><span class="w"> </span><span class="n">libglib2</span><span class="mf">.0</span><span class="o">-</span><span class="n">bin</span><span class="w"> </span><span class="n">iwd</span><span class="w"> </span><span class="n">papirus</span><span class="o">-</span><span class="n">icon</span><span class="o">-</span><span class="n">theme</span>
+
+<span class="p">#</span><span class="w"> </span><span class="n">wl</span><span class="o">-</span><span class="n">clipboard</span><span class="w"> </span><span class="err">剪切板</span>
+<span class="p">#</span><span class="w"> </span><span class="n">slurp</span><span class="w"> </span><span class="err">截图选框</span>
+
+<span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">autoremove</span><span class="w"> </span><span class="o">--</span><span class="n">purge</span><span class="w"> </span><span class="n">wpasupplicant</span>
+</code></pre></div>
+
+<h4 id="92-sway">9.2. 启动Sway</h4>
+<div class="codehilite"><pre><span></span><code>#<span class="w"> </span>编辑<span class="w"> </span><span class="o">~/</span>.<span class="nv">profile</span>加入以下内容即可：
+
+<span class="k">if</span><span class="w"> </span>[<span class="w"> </span><span class="o">-</span><span class="nv">z</span><span class="w"> </span><span class="s2">&quot;$DISPLAY&quot;</span><span class="w"> </span>]<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>[<span class="w"> </span><span class="s2">&quot;$(tty)&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/tty1&quot;</span><span class="w"> </span>]<span class="c1">; then</span>
+<span class="w">  </span><span class="k">exec</span><span class="w"> </span><span class="nv">sway</span>
+<span class="nv">fi</span>
+</code></pre></div>
+
+<h3 id="10-labwc">10. labwc窗口管理器设置</h3>
+<h4 id="101-labwc">10.1. 安装labwc及相关软件</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">labwc</span><span class="w"> </span><span class="n">swaybg</span><span class="w"> </span><span class="n">swayidle</span><span class="w"> </span><span class="n">swaylock</span><span class="w"> </span><span class="n">wlr</span><span class="o">-</span><span class="n">randr</span><span class="w"> </span><span class="n">fcitx5</span><span class="w"> </span><span class="n">fcitx5</span><span class="o">-</span><span class="n">rime</span><span class="w"> </span><span class="n">rime</span><span class="o">-</span><span class="n">data</span><span class="o">-</span><span class="n">wubi</span><span class="w"> </span><span class="n">thunar</span><span class="w"> </span><span class="n">thunar</span><span class="o">-</span><span class="n">archive</span><span class="o">-</span><span class="n">plugin</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">panel</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">appfinder</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">terminal</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">genmon</span><span class="o">-</span><span class="n">plugin</span><span class="w"> </span><span class="n">xarchiver</span><span class="w"> </span><span class="n">pipewire</span><span class="o">-</span><span class="n">audio</span><span class="w"> </span><span class="n">bluez</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="o">-</span><span class="n">cjk</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="n">brightnessctl</span><span class="w"> </span><span class="n">wlopm</span><span class="w"> </span><span class="n">mako</span><span class="o">-</span><span class="n">notifier</span><span class="w"> </span><span class="n">grim</span><span class="w"> </span><span class="n">slurp</span><span class="w"> </span><span class="n">wl</span><span class="o">-</span><span class="n">clipboard</span><span class="w"> </span><span class="n">wtype</span><span class="w"> </span><span class="n">iwd</span><span class="w"> </span><span class="n">ristretto</span><span class="w"> </span><span class="n">libglib2</span><span class="o">.</span><span class="mi">0</span><span class="o">-</span><span class="n">bin</span><span class="w"> </span><span class="n">firefox</span><span class="o">-</span><span class="n">esr</span><span class="w"> </span><span class="n">webext</span><span class="o">-</span><span class="n">ublock</span><span class="o">-</span><span class="n">origin</span><span class="o">-</span><span class="n">firefox</span><span class="w"> </span><span class="n">zram</span><span class="o">-</span><span class="n">tools</span><span class="w"> </span><span class="n">libnotify</span><span class="o">-</span><span class="n">bin</span><span class="w"> </span><span class="n">elementary</span><span class="o">-</span><span class="n">xfce</span><span class="o">-</span><span class="n">icon</span><span class="o">-</span><span class="n">theme</span><span class="w"> </span><span class="n">libreoffice</span><span class="w"> </span><span class="n">libreoffice</span><span class="o">-</span><span class="n">gtk3</span><span class="w"> </span><span class="n">libreoffice</span><span class="o">-</span><span class="n">l10n</span><span class="o">-</span><span class="n">zh</span><span class="o">-</span><span class="n">cn</span><span class="w"> </span><span class="n">upower</span>
+
+<span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">autoremove</span><span class="w"> </span><span class="o">--</span><span class="n">purge</span><span class="w"> </span><span class="n">wpasupplicant</span><span class="w"> </span><span class="n">vim</span><span class="o">-</span><span class="n">tiny</span><span class="w"> </span><span class="n">vim</span><span class="o">-</span><span class="n">common</span><span class="w"> </span><span class="n">fcitx5</span><span class="o">-</span><span class="n">config</span><span class="o">-</span><span class="n">qt</span>
+
+<span class="c1"># PooMusic</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">gstreamer1</span><span class="o">.</span><span class="mi">0</span><span class="o">-</span><span class="n">plugins</span><span class="o">-</span><span class="n">good</span><span class="w"> </span><span class="n">python3</span><span class="o">-</span><span class="n">gst</span><span class="o">-</span><span class="mf">1.0</span><span class="w"> </span><span class="n">python3</span><span class="o">-</span><span class="n">mutagen</span>
+
+<span class="c1"># topbar</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">gir1</span><span class="o">.</span><span class="mi">2</span><span class="o">-</span><span class="n">gtklayershell</span><span class="o">-</span><span class="mf">0.1</span><span class="w"> </span><span class="n">gir1</span><span class="o">.</span><span class="mi">2</span><span class="o">-</span><span class="n">gtk</span><span class="o">-</span><span class="mf">3.0</span>
+</code></pre></div>
+
+<h4 id="102-labwc">10.2. 启动labwc</h4>
+<div class="codehilite"><pre><span></span><code>#<span class="w"> </span>编辑<span class="w"> </span><span class="o">~/</span>.<span class="nv">profile</span>加入以下内容即可：
+
+<span class="k">if</span><span class="w"> </span>[<span class="w"> </span><span class="o">-</span><span class="nv">z</span><span class="w"> </span><span class="s2">&quot;$DISPLAY&quot;</span><span class="w"> </span>]<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>[<span class="w"> </span><span class="s2">&quot;$(tty)&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/tty1&quot;</span><span class="w"> </span>]<span class="c1">; then</span>
+<span class="w">  </span><span class="k">exec</span><span class="w"> </span><span class="nv">labwc</span>
+<span class="nv">fi</span>
+</code></pre></div>
+
+<h4 id="103">10.3. 其他</h4>
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="nx">禁用声卡</span>
+<span class="o">/</span><span class="nx">home</span><span class="o">/</span><span class="nx">poo</span><span class="o">/</span><span class="p">.</span><span class="nx">local</span><span class="o">/</span><span class="nx">state</span><span class="o">/</span><span class="nx">wireplumber</span><span class="o">/</span><span class="k">default</span><span class="o">-</span><span class="nx">profile</span>
+<span class="p">[</span><span class="k">default</span><span class="o">-</span><span class="nx">profile</span><span class="p">]</span>
+<span class="nx">alsa_card</span><span class="p">.</span><span class="nx">pci</span><span class="o">-</span><span class="mi">0000</span><span class="nx">_00_1f</span><span class="m m-Double">.3</span><span class="p">=</span><span class="nx">off</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">替换thunar自带的设为壁纸</span>
+<span class="err">#</span><span class="w"> </span><span class="nx">删除原来的设为壁纸</span>
+<span class="nx">sudo</span><span class="w"> </span><span class="nx">mv</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">lib</span><span class="o">/</span><span class="nx">x86_64</span><span class="o">-</span><span class="nx">linux</span><span class="o">-</span><span class="nx">gnu</span><span class="o">/</span><span class="nx">thunarx</span><span class="o">-</span><span class="mi">3</span><span class="o">/</span><span class="nx">thunar</span><span class="o">-</span><span class="nx">wallpaper</span><span class="o">-</span><span class="nx">plugin</span><span class="p">.</span><span class="nx">so</span><span class="w"> </span><span class="o">/</span><span class="nx">usr</span><span class="o">/</span><span class="nx">lib</span><span class="o">/</span><span class="nx">x86_64</span><span class="o">-</span><span class="nx">linux</span><span class="o">-</span><span class="nx">gnu</span><span class="o">/</span><span class="nx">thunarx</span><span class="o">-</span><span class="mi">3</span><span class="o">/</span><span class="nx">thunar</span><span class="o">-</span><span class="nx">wallpaper</span><span class="o">-</span><span class="nx">plugin</span><span class="p">.</span><span class="nx">so</span><span class="p">.</span><span class="nx">bak</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">thunar</span><span class="p">:</span><span class="w"> </span><span class="nx">编辑</span><span class="o">--</span><span class="p">&gt;</span><span class="nx">配置自定义动作</span>
+<span class="nx">名称</span><span class="err">：</span><span class="nx">设为壁纸</span>
+<span class="nx">命令</span><span class="err">：</span><span class="o">/</span><span class="nx">home</span><span class="o">/</span><span class="nx">poo</span><span class="o">/</span><span class="p">.</span><span class="nx">config</span><span class="o">/</span><span class="nx">labwc</span><span class="o">/</span><span class="nx">settings</span><span class="p">.</span><span class="nx">sh</span><span class="w"> </span><span class="nx">change</span><span class="o">-</span><span class="nx">swaybg</span><span class="w"> </span><span class="o">%</span><span class="nx">f</span>
+<span class="nx">图标</span><span class="err">：</span><span class="nx">preferences</span><span class="o">-</span><span class="nx">desktop</span><span class="o">-</span><span class="nx">wallpaper</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">libreoffice</span><span class="w"> </span><span class="nx">护眼色</span><span class="err">：#</span><span class="nx">C7EDCC</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">通过wtype关联labwc</span><span class="w"> </span><span class="nx">root</span><span class="o">-</span><span class="nx">menu</span><span class="err">，</span><span class="nx">通过xfce启动器实现</span>
+<span class="nx">名称</span><span class="err">：</span><span class="nx">程序菜单</span><span class="w">  </span><span class="nx">命令</span><span class="err">：</span><span class="nx">wtype</span><span class="w"> </span><span class="o">-</span><span class="nx">M</span><span class="w"> </span><span class="nx">logo</span><span class="w"> </span><span class="o">-</span><span class="nx">k</span><span class="w"> </span><span class="nx">p</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">gtk程序添加最大化和最小化按钮</span><span class="err">，</span><span class="nx">需要安装libglib2</span><span class="m m-Double">.0</span><span class="o">-</span><span class="nx">bin</span>
+<span class="nx">gsettings</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">org</span><span class="p">.</span><span class="nx">gnome</span><span class="p">.</span><span class="nx">desktop</span><span class="p">.</span><span class="nx">wm</span><span class="p">.</span><span class="nx">preferences</span><span class="w"> </span><span class="nx">button</span><span class="o">-</span><span class="nx">layout</span><span class="w"> </span><span class="s">&quot;:minimize,maximize,close&quot;</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">添加最大化和最小化按钮</span>
+<span class="nx">gsettings</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">org</span><span class="p">.</span><span class="nx">gnome</span><span class="p">.</span><span class="nx">desktop</span><span class="p">.</span><span class="kd">interface</span><span class="w"> </span><span class="nx">gtk</span><span class="o">-</span><span class="nx">theme</span><span class="w"> </span><span class="s">&quot;主题名称&quot;</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">设置主题</span>
+<span class="nx">gsettings</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">org</span><span class="p">.</span><span class="nx">gnome</span><span class="p">.</span><span class="nx">desktop</span><span class="p">.</span><span class="kd">interface</span><span class="w"> </span><span class="nx">font</span><span class="o">-</span><span class="nx">name</span><span class="w"> </span><span class="s">&quot;字体名称&quot;</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">设置字体</span>
+<span class="nx">gsettings</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">org</span><span class="p">.</span><span class="nx">gnome</span><span class="p">.</span><span class="nx">desktop</span><span class="p">.</span><span class="kd">interface</span><span class="w"> </span><span class="nx">icon</span><span class="o">-</span><span class="nx">theme</span><span class="w"> </span><span class="s">&quot;图标主题名称&quot;</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">设置图标</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">启动pipewire</span>
+<span class="nx">systemctl</span><span class="w"> </span><span class="o">--</span><span class="nx">user</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="nx">pipewire</span>
+<span class="nx">systemctl</span><span class="w"> </span><span class="o">--</span><span class="nx">user</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="nx">pipewire</span>
+
+<span class="err">#</span><span class="w"> </span><span class="nx">xfce4</span><span class="o">-</span><span class="nx">genmon</span><span class="o">-</span><span class="nx">plugin稳定版是4</span><span class="m m-Double">.1.1</span><span class="p">,</span><span class="w"> </span><span class="m m-Double">4.2</span><span class="nx">以后才支持</span><span class="p">&lt;</span><span class="nx">css</span><span class="p">&gt;</span><span class="nx">标签</span><span class="err">，</span><span class="nx">目前只支持gtk</span><span class="p">.</span><span class="nx">css中书写</span><span class="err">，</span><span class="w"> </span><span class="nx">所以强制在稳定版本中安装4</span><span class="m m-Double">.3</span>
+<span class="err">#</span><span class="w"> </span><span class="nx">xfce4</span><span class="o">-</span><span class="nx">genmon</span><span class="o">-</span><span class="nx">plugin</span><span class="w"> </span><span class="nx">css</span><span class="w"> </span><span class="nx">tag</span>
+<span class="nx">genmon_box</span><span class="err">（</span><span class="nx">容器</span><span class="err">）、</span><span class="nx">genmon_image</span><span class="err">（</span><span class="nx">图标</span><span class="err">）、</span><span class="nx">genmon_value</span><span class="err">（</span><span class="nx">纯文本</span><span class="err">）、</span><span class="nx">genmon_valuebutton</span><span class="err">（</span><span class="nx">可点击文本</span><span class="err">）、</span><span class="nx">genmon_label</span><span class="err">（</span><span class="nx">按钮里的文字</span><span class="err">）、</span><span class="nx">genmon_bar</span><span class="err">（</span><span class="nx">进度条</span><span class="err">）</span>
+</code></pre></div>
+
+<h3 id="11-wayfire">11. wayfire窗口管理器设置</h3>
+<h4 id="111-wayfire">11.1. 安装wayfire及相关软件</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">wayfire</span><span class="w"> </span><span class="n">swaybg</span><span class="w"> </span><span class="n">swayidle</span><span class="w"> </span><span class="n">swaylock</span><span class="w"> </span><span class="n">fcitx5</span><span class="w"> </span><span class="n">fcitx5</span><span class="o">-</span><span class="n">rime</span><span class="w"> </span><span class="n">rime</span><span class="o">-</span><span class="n">data</span><span class="o">-</span><span class="n">wubi</span><span class="w"> </span><span class="n">thunar</span><span class="w"> </span><span class="n">xarchiver</span><span class="w"> </span><span class="n">pipewire</span><span class="o">-</span><span class="n">audio</span><span class="w"> </span><span class="n">blueman</span><span class="w"> </span><span class="n">thunar</span><span class="o">-</span><span class="n">archive</span><span class="o">-</span><span class="n">plugin</span><span class="w"> </span><span class="n">fonts</span><span class="o">-</span><span class="n">noto</span><span class="o">-</span><span class="n">cjk</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">terminal</span><span class="w"> </span><span class="n">xfce4</span><span class="o">-</span><span class="n">appfinder</span><span class="w"> </span><span class="n">seatd</span><span class="w"> </span><span class="n">xwayland</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="n">brightnessctl</span><span class="w"> </span><span class="n">firefox</span><span class="o">-</span><span class="n">esr</span><span class="w"> </span><span class="n">webext</span><span class="o">-</span><span class="n">ublock</span><span class="o">-</span><span class="n">origin</span><span class="o">-</span><span class="n">firefox</span><span class="w"> </span><span class="n">firefox</span><span class="o">-</span><span class="n">esr</span><span class="o">-</span><span class="n">l10n</span><span class="o">-</span><span class="n">zh</span><span class="o">-</span><span class="n">cn</span><span class="w"> </span><span class="n">mako</span><span class="o">-</span><span class="n">notifier</span><span class="w"> </span><span class="n">grim</span><span class="w"> </span><span class="n">wl</span><span class="o">-</span><span class="n">clipboard</span><span class="w"> </span><span class="n">slurp</span><span class="w"> </span><span class="n">libglib2</span><span class="mf">.0</span><span class="o">-</span><span class="n">bin</span><span class="w"> </span><span class="n">waybar</span><span class="w"> </span><span class="n">chromium</span><span class="w"> </span><span class="n">chromium</span><span class="o">-</span><span class="n">l10n</span>
+</code></pre></div>
+
+<h4 id="112-wayfire">11.2. 启动wayfire</h4>
+<div class="codehilite"><pre><span></span><code>#<span class="w"> </span>编辑<span class="w"> </span><span class="o">~/</span>.<span class="nv">profile</span>加入以下内容即可：
+
+<span class="k">if</span><span class="w"> </span>[<span class="w"> </span><span class="o">-</span><span class="nv">z</span><span class="w"> </span><span class="s2">&quot;$DISPLAY&quot;</span><span class="w"> </span>]<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>[<span class="w"> </span><span class="s2">&quot;$(tty)&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/tty1&quot;</span><span class="w"> </span>]<span class="c1">; then</span>
+<span class="w">  </span><span class="k">exec</span><span class="w"> </span><span class="nv">wayfire</span>
+<span class="nv">fi</span>
+</code></pre></div>
+
+<h4 id="113-wayfire">11.3. wayfire</h4>
+<div class="codehilite"><pre><span></span><code>cp /usr/share/wayfire/examples/wayfire.ini ~/.config/wayfire.ini
+</code></pre></div>
+
+<h4 id="114-foot">11.4. 设置终端(foot)字体大小</h4>
+<div class="codehilite"><pre><span></span><code>cp -r /etc/xdg/foot/ ~/.config/foot/
+nano ~/.config/foot/foot.ini
+
+# 也可以直接在/etc/xdg/foot/foot.ini中修改
+font=monospace:size=12
+</code></pre></div>
+
+<h3 id="12-rime">12. rime输入法设置</h3>
+<ul>
+<li>fcitx5-rime</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>sudo apt install fcitx5-rime rime-data-wubi
+nano ~/.local/share/fcitx5/rime/default.custom.yaml
+patch:
+  schema_list:
+    <span class="k">-</span> schema: wubi_pinyin
+    <span class="k">-</span> schema: luna_pinyin_simp
+    <span class="k">-</span> schema: wubi86
+</code></pre></div>
+
+<ul>
+<li>ibus-rime</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>sudo apt install ibus-rime rime-data-wubi
+nano ~/.config/ibus/rime/default.custom.yaml
+patch:
+  schema_list:
+    <span class="k">-</span> schema: wubi_pinyin
+    <span class="k">-</span> schema: luna_pinyin_simp
+    <span class="k">-</span> schema: wubi86
+
+nano ~/.config/ibus/rime/build/ibus_rime.yaml
+
+<span class="gh">#</span> 修改ibus_rime.yaml中horizontal为true
+
+style:
+   horizontal: true
+</code></pre></div>
+
+<ul>
+<li>wayland下xwayland程序fcitx输入法支持，需要配置环境变量：</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">environment</span>
+
+<span class="n">XIM</span><span class="o">=</span><span class="ss">&quot;fcitx&quot;</span>
+<span class="n">#GTK_IM_MODULE</span><span class="o">=</span><span class="n">fcitx</span>
+<span class="n">QT_IM_MODULE</span><span class="o">=</span><span class="n">fcitx</span>
+<span class="n">XMODIFIERS</span><span class="o">=</span><span class="ss">&quot;@im=fcitx&quot;</span>
+<span class="n">INPUT_METHOD</span><span class="o">=</span><span class="n">fcitx</span>
+<span class="n">SDL_IM_MODULE</span><span class="o">=</span><span class="n">fcitx</span>
+<span class="n">GLFW_IM_MODULE</span><span class="o">=</span><span class="n">fcitx</span>
+</code></pre></div>
+
+<ul>
+<li>Chromium支持wayland并支持fcitx5</li>
+</ul>
+<div class="codehilite"><pre><span></span><code># 目前Chromium已经自动支持wayland和fcitx5，不再需要下面的语句，仅做留存
+--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3 --gtk-version=4
+</code></pre></div>
+
+<h3 id="13-iwd">13. iwd无法联网</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">iwd</span><span class="o">/</span><span class="n">main</span><span class="p">.</span><span class="n">conf</span>
+
+<span class="o">[</span><span class="n">General</span><span class="o">]</span>
+<span class="n">EnableNetworkConfiguration</span><span class="o">=</span><span class="k">true</span>
+
+<span class="n">sudo</span><span class="w"> </span><span class="n">systemctl</span><span class="w"> </span><span class="n">enable</span><span class="w"> </span><span class="n">iwd</span><span class="p">.</span><span class="n">service</span><span class="w"> </span><span class="c1">--now</span>
+
+<span class="n">sudo</span><span class="w"> </span><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">resolv</span><span class="p">.</span><span class="n">conf</span>
+
+<span class="n">nameserver</span><span class="w"> </span><span class="mf">223.5.5.5</span>
+<span class="n">nameserver</span><span class="w"> </span><span class="mf">119.29.29.29</span>
+
+<span class="n">systemctl</span><span class="w"> </span><span class="n">restart</span><span class="w"> </span><span class="n">iwd</span>
+</code></pre></div>
+
+<h3 id="13-zram">13. 配置zram</h3>
+<ul>
+<li>不用swap，改用zram</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 安装zram</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">apt</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">zram</span><span class="o">-</span><span class="n">tools</span>
+<span class="c1"># 配置zram</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">nano</span><span class="w"> </span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">default</span><span class="o">/</span><span class="n">zramswap</span>
+<span class="c1"># 查看</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">swapon</span><span class="w"> </span><span class="o">--</span><span class="n">show</span>
+<span class="n">sudo</span><span class="w"> </span><span class="n">zramctl</span>
+</code></pre></div>
+        <div class="copyright">
+          <ul>
+            <li>本文作者：畄月寒</li>
+            <li>本文链接：<a href="https://testpoo.github.io/Debian安装设置.html">https://testpoo.github.io/Debian安装设置.html</a></li>
+            <li>版权声明：本铺所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"> BY-NC-SA 4.0</a> 许可协议。转载请注明出处！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <input class="pswitch ponoff" type="checkbox" id="nvacatalog">
+    <div class="nav">
+      <ul>
+        
+        <li><a href="https://testpoo.github.io/关于我.html"><span><label style="color: #38b6fd"></label>&nbsp;关于我</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/网址集.html"><span><label style="color: #38b6fd"></label>&nbsp;网址集</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/小技巧.html"><span><label style="color: #38b6fd"></label>&nbsp;小技巧</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Arch通过archinstall安装过程.html"><span><label style="color: #38b6fd"></label>&nbsp;Arch通过archinstall安装过程</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Debian安装设置.html"><span><label style="color: #38b6fd"></label>&nbsp;Debian安装设置</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/停止精神内耗.html"><span><label style="color: #38b6fd"></label>&nbsp;停止精神内耗</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/virsh命令简述.html"><span><label style="color: #38b6fd"></label>&nbsp;virsh命令简述</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Labwc菜单的几种生成方法.html"><span><label style="color: #38b6fd"></label>&nbsp;Labwc菜单的几种生成方法</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/西安看病去哪里.html"><span><label style="color: #38b6fd"></label>&nbsp;西安看病去哪里</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Arch手动安装过程.html"><span><label style="color: #38b6fd"></label>&nbsp;Arch手动安装过程</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/意义完全相反的名言谚语.html"><span><label style="color: #38b6fd"></label>&nbsp;意义完全相反的名言谚语</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/英耀赋.html"><span><label style="color: #38b6fd"></label>&nbsp;英耀赋</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/使用tar包安装mysql.html"><span><label style="color: #38b6fd"></label>&nbsp;使用tar包安装mysql</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/安装docker-swarm.html"><span><label style="color: #38b6fd"></label>&nbsp;安装docker-swarm</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/人生的最高境界.html"><span><label style="color: #38b6fd"></label>&nbsp;人生的最高境界</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/中国朝代顺序口诀.html"><span><label style="color: #38b6fd"></label>&nbsp;中国朝代顺序口诀</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/国际象棋棋子代号.html"><span><label style="color: #38b6fd"></label>&nbsp;国际象棋棋子代号</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/CSS代码小抄.html"><span><label style="color: #38b6fd"></label>&nbsp;CSS代码小抄</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/婚书两则.html"><span><label style="color: #38b6fd"></label>&nbsp;婚书两则</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/javascript代码小抄.html"><span><label style="color: #38b6fd"></label>&nbsp;javascript代码小抄</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/python代码小抄.html"><span><label style="color: #38b6fd"></label>&nbsp;python代码小抄</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/只有一个读音的九篇古文.html"><span><label style="color: #38b6fd"></label>&nbsp;只有一个读音的九篇古文</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/独孤羊放妻春条书.html"><span><label style="color: #38b6fd"></label>&nbsp;独孤羊放妻春条书</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Jinja2简介.html"><span><label style="color: #38b6fd"></label>&nbsp;Jinja2简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/shell三剑客简介.html"><span><label style="color: #38b6fd"></label>&nbsp;shell三剑客简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Python造假数据神器Faker.html"><span><label style="color: #38b6fd"></label>&nbsp;Python造假数据神器Faker</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/FastApi简析.html"><span><label style="color: #38b6fd"></label>&nbsp;FastApi简析</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/go测试库apitest简介.html"><span><label style="color: #38b6fd"></label>&nbsp;go测试库apitest简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/go入门.html"><span><label style="color: #38b6fd"></label>&nbsp;go入门</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/BeautifulSoup简介.html"><span><label style="color: #38b6fd"></label>&nbsp;BeautifulSoup简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/tkinter教程.html"><span><label style="color: #38b6fd"></label>&nbsp;tkinter教程</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/UI自动化测试神器-Cypress.html"><span><label style="color: #38b6fd"></label>&nbsp;UI自动化测试神器-Cypress</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/如何用自动化测试搞垮团队.html"><span><label style="color: #38b6fd"></label>&nbsp;如何用自动化测试搞垮团队</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/mysql函数汇总.html"><span><label style="color: #38b6fd"></label>&nbsp;mysql函数汇总</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/shell简介.html"><span><label style="color: #38b6fd"></label>&nbsp;shell简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Docker入门教程.html"><span><label style="color: #38b6fd"></label>&nbsp;Docker入门教程</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/性能监控各指令详解.html"><span><label style="color: #38b6fd"></label>&nbsp;性能监控各指令详解</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Python进阶.html"><span><label style="color: #38b6fd"></label>&nbsp;Python进阶</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Git简介.html"><span><label style="color: #38b6fd"></label>&nbsp;Git简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Python正则表达式.html"><span><label style="color: #38b6fd"></label>&nbsp;Python正则表达式</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/nose简介.html"><span><label style="color: #38b6fd"></label>&nbsp;nose简介</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Python自动化之unittest.html"><span><label style="color: #38b6fd"></label>&nbsp;Python自动化之unittest</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/mysql的安装.html"><span><label style="color: #38b6fd"></label>&nbsp;mysql的安装</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/紫薇斗数解析.html"><span><label style="color: #38b6fd"></label>&nbsp;紫薇斗数解析</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/分分种学会python3.html"><span><label style="color: #38b6fd"></label>&nbsp;分分种学会python3</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Markdown笔记.html"><span><label style="color: #38b6fd"></label>&nbsp;Markdown笔记</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/Linux下SVN服务器的搭建.html"><span><label style="color: #38b6fd"></label>&nbsp;Linux下SVN服务器的搭建</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/mysql笔记.html"><span><label style="color: #38b6fd"></label>&nbsp;mysql笔记</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/python标准异常.html"><span><label style="color: #38b6fd"></label>&nbsp;python标准异常</span></a></li>
+        
+        <li><a href="https://testpoo.github.io/svn命令全解.html"><span><label style="color: #38b6fd"></label>&nbsp;svn命令全解</span></a></li>
+        
+      </ul>
+    </div>
+  </body>
+
+  </html>
